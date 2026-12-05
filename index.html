@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f1e8" />
+    <meta name="description" content="Explore VERRE, a bayside residence concept with an immersive, head-tracked loft." />
+    <link rel="icon" href="data:," />
+    <title>VERRE</title>
+    <noscript><style>#experience .loading { display: none; } #experience .wordmark, #experience .hero-discover { visibility: visible; } #navigation { visibility: visible; opacity: 1; transform: none; pointer-events: auto; }</style></noscript>
+  </head>
+  <body>
+    <a class="skip-link" href="#overview">Skip to the residences</a>
+    <nav id="navigation" class="site-nav" aria-label="Residence sections">
+      <a class="nav-brand" href="#experience" aria-label="VERRE, back to the loft">VERRE</a>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" hidden>
+        Menu <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <div id="nav-menu" class="nav-menu">
+        <ul class="chapter-links">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#residences">Residences</a></li>
+          <li><a href="#storage">Storage</a></li>
+          <li><a href="#finishes">Finishes</a></li>
+          <li><a href="#precinct">Precinct</a></li>
+          <li><a href="#place">Place</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a class="nav-brochure" href="./assets/verre-brochure.pdf" data-brochure>Brochure</a>
+          <a class="nav-enquire" href="#enquire">Enquire</a>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section id="experience" aria-labelledby="title" data-scene="loading">
+        <div class="viewport" role="group" aria-label="Loft view" aria-describedby="loft-instructions" tabindex="-1">
+          <img class="poster" src="https://media.sketchfab.com/models/f3e6f16527af4465858a34cc1e9e7a2b/thumbnails/b454b37cd70349f28b94254a4abebf4b/95da14e8fc4f4a83a46de2f81441d064.jpeg" alt="" fetchpriority="high" />
+          <iframe id="window" class="window" title="VR loft | Living room | Baked"
+            data-src="https://sketchfab.com/models/f3e6f16527af4465858a34cc1e9e7a2b/embed"
+            allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen tabindex="-1"></iframe>
+        </div>
+        <div class="shading" aria-hidden="true"></div>
+
+        <h1 id="title" class="wordmark">VERRE</h1>
+
+        <div class="controls" aria-label="View controls" role="group" hidden>
+          <div class="controls-row">
+            <button id="recenter" type="button" class="icon-control" aria-label="Recenter view" title="Recenter view" hidden>
+              <span class="reset-icon" aria-hidden="true"></span>
+            </button>
+            <button id="tilt" type="button" class="icon-control" aria-label="Enable phone tilt" title="Enable phone tilt" hidden>
+              <span class="tilt-icon" aria-hidden="true"></span>
+            </button>
+            <button id="tracking" type="button" aria-describedby="tracking-status">
+              <span class="camera-icon" aria-hidden="true"></span>
+              <span id="camera-label">Enable camera</span>
+            </button>
+          </div>
+          <p id="tracking-status" class="tracking-status visually-hidden" role="status"></p>
+        </div>
+
+        <button id="explore-embed" class="embed-control" type="button" aria-pressed="false" hidden>Explore loft</button>
+        <a class="hero-discover" href="#overview" aria-label="Scroll to the residences"><span class="hero-chevron" aria-hidden="true"></span></a>
+        <p id="loft-instructions" class="visually-hidden">Drag sideways to look around. Swipe vertically to scroll. Use left and right arrow keys to move the view with a keyboard.</p>
+
+        <div class="loading" role="region" aria-label="Loading VERRE">
+          <div class="loading-content">
+            <p class="loading-wordmark" aria-hidden="true">VERRE</p>
+            <div class="loading-progress">
+              <progress id="scene-progress" aria-label="Loading the scene" max="100"></progress>
+              <span id="progress" aria-hidden="true"></span>
+            </div>
+            <div class="permission-slot">
+              <p id="loading-camera">Allow camera access for an immersive view that follows your head.</p>
+            </div>
+          </div>
+        </div>
+        <p id="scene-status" class="visually-hidden" role="status"></p>
+      </section>
+
+      <div class="residence-page">
+        <section id="overview" class="chapter cinematic overview" data-cinematic aria-labelledby="overview-title" tabindex="-1">
+          <div class="cine-media">
+            <img src="/assets/residences/exterior.webp" srcset="/assets/residences/exterior-small.webp 840w, /assets/residences/exterior.webp 1440w" sizes="100vw" alt="Curving limestone balconies above a quiet path and native planting" width="1440" height="960" loading="lazy" decoding="async" />
+          </div>
+          <div class="cine-copy page-width">
+            <div class="cine-text">
+              <p class="chapter-label">Bayside residence concept</p>
+              <h2 id="overview-title">A more generous<br />way to <em>live.</em></h2>
+              <p>Four homes shaped by daylight, open rooms and the pleasure of living close to the water.</p>
+              <div class="cine-actions">
+                <a class="paper-button" href="./assets/verre-brochure.pdf" data-brochure>Download brochure <span class="down-arrow" aria-hidden="true"></span></a>
+                <a class="text-link" href="#residences">Explore residences <span class="down-arrow" aria-hidden="true"></span></a>
+              </div>
+            </div>
+          </div>
+          <p class="cine-caption">Concept illustration</p>
+        </section>
+
+        <section id="residences" class="chapter residence-series" aria-labelledby="residences-title" tabindex="-1">
+          <h2 id="residences-title" class="visually-hidden">The residences</h2>
+          <div class="series-rail" id="gallery-controls" hidden>
+            <div class="page-width">
+              <div class="gallery-controls" aria-label="Residence controls" role="group">
+                <span id="gallery-position" class="gallery-position" aria-live="polite">1 / 4</span>
+                <button id="gallery-prev" type="button" aria-label="Previous residence" aria-controls="residence-gallery" disabled><span class="chevron" aria-hidden="true"></span></button>
+                <button id="gallery-next" type="button" aria-label="Next residence" aria-controls="residence-gallery"><span class="chevron" aria-hidden="true"></span></button>
+              </div>
+            </div>
+          </div>
+          <div id="residence-gallery">
+            <article id="garden-residence" class="cinematic residence garden-residence" data-cinematic aria-labelledby="garden-title" tabindex="-1">
+              <div class="cine-media">
+                <img src="/assets/residences/garden.webp" alt="An olive sofa beside glass doors opening to a leafy garden" width="768" height="512" loading="lazy" decoding="async" />
+              </div>
+              <div class="cine-copy page-width">
+                <div class="cine-text">
+                  <h3 id="garden-title">Garden</h3>
+                  <p>The living room and courtyard share one level. Open the doors for a long lunch in the garden.</p>
+                  <a class="text-link" href="#enquire" data-residence="Garden">Enquire about Garden <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+              <p class="cine-caption">Concept interior</p>
+            </article>
+            <article id="loft-residence" class="cinematic residence loft-residence" data-cinematic aria-labelledby="loft-title" tabindex="-1">
+              <div class="cine-media">
+                <img src="/assets/residences/loft.webp" alt="A double-height living room with a timber stair and tall windows" width="768" height="512" loading="lazy" decoding="async" />
+              </div>
+              <div class="cine-copy page-width">
+                <div class="cine-text">
+                  <h3 id="loft-title">Loft</h3>
+                  <p>A double-height room carries light deep into the home. The mezzanine gives work and quiet time a place of their own.</p>
+                  <a class="text-link" href="#experience">Revisit the 3D loft <span class="up-arrow" aria-hidden="true"></span></a>
+                </div>
+              </div>
+              <p class="cine-caption">Concept interior</p>
+            </article>
+            <article id="terrace-residence" class="cinematic residence terrace-residence" data-cinematic aria-labelledby="terrace-title" tabindex="-1">
+              <div class="cine-media">
+                <img src="/assets/residences/terrace.webp" alt="A pale oak dining table beside a planted balcony" width="768" height="512" loading="lazy" decoding="async" />
+              </div>
+              <div class="cine-copy page-width">
+                <div class="cine-text">
+                  <h3 id="terrace-title">Terrace</h3>
+                  <p>Dining and living open onto a planted balcony. A single-level plan keeps the everyday rooms close together.</p>
+                  <a class="text-link" href="#enquire" data-residence="Terrace">Enquire about Terrace <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+              <p class="cine-caption">Concept interior</p>
+            </article>
+            <article id="penthouse-residence" class="cinematic residence penthouse-residence" data-cinematic aria-labelledby="penthouse-title" tabindex="-1">
+              <div class="cine-media">
+                <img src="/assets/residences/penthouse.webp" alt="A stone and linen lounge with wide windows facing the bay" width="768" height="512" loading="lazy" decoding="async" />
+              </div>
+              <div class="cine-copy page-width">
+                <div class="cine-text">
+                  <h3 id="penthouse-title">Penthouse</h3>
+                  <p>Room for a table full of friends, a quiet place to read, and a broad outlook where the water meets the sky.</p>
+                  <a class="text-link" href="#enquire" data-residence="Penthouse">Enquire about Penthouse <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+              <p class="cine-caption">Concept interior</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="storage" class="chapter cinematic storage" data-cinematic aria-labelledby="storage-title" tabindex="-1">
+          <div class="cine-media">
+            <img src="/assets/residences/storage.webp" alt="Pale oak cabinetry with recessed shelves for linens and ceramics" width="768" height="768" loading="lazy" decoding="async" />
+          </div>
+          <div class="cine-copy page-width">
+            <div class="cine-text">
+              <h2 id="storage-title">Room for what<br />you keep.</h2>
+              <p>Full-height joinery gives coats, linen and everyday essentials a home. Open shelves leave space for the pieces you want to see.</p>
+            </div>
+          </div>
+          <p class="cine-caption">Concept interior</p>
+        </section>
+
+        <section id="finishes" class="chapter cinematic finishes" data-cinematic aria-labelledby="finishes-title" tabindex="-1">
+          <div class="cine-media">
+            <img src="/assets/residences/finishes.webp" alt="Honed stone meeting a pale oak cabinet and brushed hardware" width="768" height="768" loading="lazy" decoding="async" />
+            <img class="finish-interior" src="/assets/residences/loft.webp" alt="" width="768" height="512" loading="lazy" decoding="async" />
+          </div>
+          <div class="cine-copy page-width">
+            <div class="cine-text">
+              <h2 id="finishes-title">Materials that<br />age well.</h2>
+              <p>A palette of stone, timber and bronze brings warmth to the rooms you use most.</p>
+              <ul class="material-list">
+                <li>Honed travertine</li>
+                <li>Open-grain oak</li>
+                <li>Brushed bronze</li>
+              </ul>
+            </div>
+          </div>
+          <p class="cine-caption">Concept interior</p>
+        </section>
+
+        <section id="precinct" class="chapter precinct" aria-labelledby="precinct-title" tabindex="-1">
+          <div class="page-width">
+            <div class="precinct-heading">
+              <div>
+                <h2 id="precinct-title">Spaces to <em>share.</em></h2>
+                <p>A sheltered lounge, a terrace for gathering and a garden path between them.</p>
+              </div>
+              <button id="switch-map" class="map-switch" type="button" aria-controls="neighbourhood-view" aria-expanded="false" hidden>See it in context <span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="precinct-plan">
+              <div id="courtyard-view" class="map-view courtyard-view">
+                <img src="/assets/residences/courtyard.webp" srcset="/assets/residences/courtyard-small.webp 840w, /assets/residences/courtyard.webp 1440w" sizes="(max-width: 420px) calc(100vw - 36px), 90vw" alt="An elevated view over a residential courtyard, communal terrace and garden paths" width="1440" height="960" loading="lazy" decoding="async" />
+                <div id="space-controls" class="space-controls" aria-label="Shared spaces" role="group" hidden>
+                  <button class="hotspot" type="button" value="lounge" aria-label="Courtyard lounge" aria-controls="space-details" aria-pressed="true"><span aria-hidden="true">1</span></button>
+                  <button class="hotspot" type="button" value="terrace" aria-label="Shared terrace" aria-controls="space-details" aria-pressed="false"><span aria-hidden="true">2</span></button>
+                  <button class="hotspot" type="button" value="garden" aria-label="Garden walk" aria-controls="space-details" aria-pressed="false"><span aria-hidden="true">3</span></button>
+                </div>
+              </div>
+              <div id="neighbourhood-view" class="map-view neighbourhood-view" inert>
+                <canvas id="neighbourhood-map" aria-hidden="true"></canvas>
+                <span class="bay-label">Port Phillip Bay</span>
+                <span class="diagram-label">Sandringham · schematic map</span>
+                <div id="neighbourhood-controls" class="space-controls" aria-label="Sandringham places" role="group">
+                  <button class="hotspot" type="button" value="beach" aria-label="Sandringham foreshore" aria-controls="neighbourhood-details" aria-pressed="true"><span aria-hidden="true">1</span></button>
+                  <button class="hotspot" type="button" value="village" aria-label="Sandringham Village" aria-controls="neighbourhood-details" aria-pressed="false"><span aria-hidden="true">2</span></button>
+                  <button class="hotspot" type="button" value="station" aria-label="Sandringham Station" aria-controls="neighbourhood-details" aria-pressed="false"><span aria-hidden="true">3</span></button>
+                </div>
+              </div>
+            </div>
+            <div id="space-details" class="map-details" aria-live="polite">
+              <div data-place="lounge"><h3>Courtyard lounge</h3><p>Deep seating in shade for a conversation or an afternoon with a book.</p></div>
+              <div data-place="terrace"><h3>Shared terrace</h3><p>A long table and broad steps give neighbours a place to gather.</p></div>
+              <div data-place="garden"><h3>Garden walk</h3><p>A winding path past native planting connects the courtyard and residences.</p></div>
+            </div>
+            <div id="neighbourhood-details" class="map-details" aria-live="polite" hidden>
+              <div data-place="beach"><h3>Sandringham foreshore</h3><p>Clifftop paths overlook the beaches and quiet water of Port Phillip Bay.</p></div>
+              <div data-place="village"><h3>Sandringham Village</h3><p>The local shopping streets cluster around the village square and station.</p></div>
+              <div data-place="station"><h3>Sandringham Station</h3><p>The station links Sandringham and Melbourne along the bayside rail line.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="place" class="chapter cinematic place" data-cinematic aria-labelledby="place-title" tabindex="-1">
+          <div class="cine-media">
+            <img src="/assets/residences/bay.webp" srcset="/assets/residences/bay-small.webp 840w, /assets/residences/bay.webp 1440w" sizes="100vw" alt="A quiet sandy bay seen through coastal tea trees and grasses" width="1440" height="960" loading="lazy" decoding="async" />
+          </div>
+          <div class="cine-copy page-width">
+            <div class="cine-text">
+              <p class="chapter-label">Sandringham, Victoria</p>
+              <h2 id="place-title">At the edge<br />of the <em>bay.</em></h2>
+              <p>Sandringham’s shoreline, village and rail station are the setting for VERRE’s bayside concept.</p>
+              <ul class="place-links">
+                <li><a href="https://www.visitvictoria.com/regions/melbourne/destinations/bayside" target="_blank" rel="noopener">Explore Bayside <span aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.bayside.vic.gov.au/sites/default/files/2021-09/Trail%206%20-%20Rotunda%20Trail.pdf" target="_blank" rel="noopener">Sandringham walking map (PDF) <span aria-hidden="true">↗</span></a></li>
+              </ul>
+            </div>
+          </div>
+          <p class="cine-caption">Concept illustration</p>
+        </section>
+
+        <section id="enquire" class="chapter cinematic enquiry" data-cinematic aria-labelledby="enquiry-title" tabindex="-1">
+          <div class="cine-media">
+            <img src="/assets/residences/terrace.webp" alt="" width="768" height="512" loading="lazy" decoding="async" />
+          </div>
+          <div class="page-width enquiry-layout">
+            <div class="enquiry-intro">
+              <h2 id="enquiry-title">Tell us what<br />you’re <em>looking for.</em></h2>
+              <p>Prepare a residence enquiry or viewing request. Download a copy when you’re finished.</p>
+              <a class="text-link" href="./assets/verre-brochure.pdf" data-brochure>View the brochure <span aria-hidden="true">↗</span></a>
+            </div>
+            <form id="enquiry-form" class="enquiry-form" hidden>
+              <ol class="enquiry-progress" aria-label="Enquiry steps">
+                <li aria-current="step">You</li>
+                <li>Contact</li>
+                <li>Enquiry</li>
+              </ol>
+              <fieldset data-enquiry-step>
+                <legend>Your details</legend>
+                <label>Full name <input name="name" type="text" autocomplete="name" required maxlength="100" /></label>
+                <label>Email <input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+              </fieldset>
+              <fieldset data-enquiry-step disabled hidden>
+                <legend>Preferred contact</legend>
+                <label>Contact method
+                  <select name="channel">
+                    <option>Email</option>
+                    <option>Phone</option>
+                  </select>
+                </label>
+                <label><span>Phone number <span id="phone-optional">(optional)</span></span>
+                  <input name="phone" type="tel" autocomplete="tel" maxlength="40" />
+                </label>
+              </fieldset>
+              <fieldset data-enquiry-step disabled hidden>
+                <legend>About your enquiry</legend>
+                <label>Enquiry type
+                  <select name="purpose">
+                    <option>General enquiry</option>
+                    <option>Viewing request</option>
+                    <option>Residence details</option>
+                  </select>
+                </label>
+                <label>Residence
+                  <select name="residence">
+                    <option>I’m exploring my options</option>
+                    <option>Garden</option>
+                    <option>Loft</option>
+                    <option>Terrace</option>
+                    <option>Penthouse</option>
+                  </select>
+                </label>
+                <label>Message <textarea name="message" rows="3" maxlength="2000"></textarea></label>
+              </fieldset>
+              <div class="enquiry-actions">
+                <button id="enquiry-back" class="back-enquiry" type="button" hidden>Back</button>
+                <button id="enquiry-continue" class="save-enquiry" type="submit">Continue <span aria-hidden="true">→</span></button>
+              </div>
+              <p id="enquiry-status" role="status"></p>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-width footer-layout">
+        <span class="footer-brand">VERRE</span>
+        <a class="text-link" href="#experience">Back to the loft <span class="up-arrow" aria-hidden="true"></span></a>
+      </div>
+    </footer>
+
+    <dialog id="brochure" class="brochure" aria-labelledby="brochure-title">
+      <img src="/assets/residences/exterior-small.webp" alt="" width="840" height="560" loading="lazy" decoding="async" />
+      <div class="brochure-content">
+        <form class="brochure-close" method="dialog"><button type="submit" aria-label="Close brochure" autofocus>×</button></form>
+        <h2 id="brochure-title">The VERRE brochure</h2>
+        <p>Discover the four residence concepts, the material palette and the shared courtyard.</p>
+        <a class="paper-button" href="./assets/verre-brochure.pdf" download>Download PDF <span class="down-arrow" aria-hidden="true"></span></a>
+        <a class="text-link" href="#enquire" data-viewing>Prepare a viewing request <span aria-hidden="true">↗</span></a>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
