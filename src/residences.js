@@ -1,5 +1,4 @@
 import './neighbourhood.js'
-import './enquiry.js'
 
 const navigation = document.querySelector('#navigation')
 const hero = document.querySelector('#experience')
@@ -123,9 +122,10 @@ const brochure = document.querySelector('#brochure')
 let openedFromMenu = false
 brochure.addEventListener('click', (event) => {
   if (event.target === brochure) brochure.close()
+  else if (event.target.closest('a[href="#enquire"]')) brochure.close('enquire')
 })
 brochure.addEventListener('close', () => {
-  if (openedFromMenu && brochure.returnValue !== 'viewing') menu.focus({ preventScroll: true })
+  if (openedFromMenu && brochure.returnValue !== 'enquire') menu.focus({ preventScroll: true })
 })
 
 document.querySelectorAll('[data-brochure]').forEach((link) => {

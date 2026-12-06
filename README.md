@@ -17,7 +17,7 @@ Open [localhost:5173](http://localhost:5173). Run `pnpm build` to generate the s
 
 Move your head to look around with camera access enabled. You can also move the mouse on desktop or drag sideways on a phone. The phone tilt control offers another way to move the view.
 
-Camera tracking works on localhost and HTTPS. Camera frames are processed on your device, and turning the camera off releases it. The loft itself is hosted on Sketchfab.
+Camera tracking works on localhost and HTTPS. Camera frames are processed on your device, and the camera switches off when you scroll past the hero or leave the tab. The loft is hosted on Sketchfab, and a local still is available while it loads.
 
 ## Project layout
 
@@ -25,7 +25,7 @@ Camera tracking works on localhost and HTTPS. Camera frames are processed on you
 - [src/](src/) contains the viewer, camera tracking, styles and page interactions.
 - [public/assets/](public/assets/) contains the residence illustrations, brochure and face tracking model.
 
-The brochure is available from the navigation. The enquiry form saves a draft to your device.
+The brochure is available from the navigation. Project enquiries go to the [Virtioz studio contact page](https://virtiozs.com/contact).
 
 ## Credits
 

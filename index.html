@@ -5,9 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#f4f1e8" />
     <meta name="description" content="Explore VERRE, a bayside residence concept with an immersive, head-tracked loft." />
-    <link rel="icon" href="data:," />
-    <title>VERRE</title>
-    <noscript><style>#experience .loading { display: none; } #experience .wordmark, #experience .hero-discover { visibility: visible; } #navigation { visibility: visible; opacity: 1; transform: none; pointer-events: auto; }</style></noscript>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="VERRE | Bayside Residence Concept" />
+    <meta property="og:description" content="Explore four bayside residence concepts and an immersive, head-tracked loft." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" sizes="64x64" href="./assets/verre-icon.png" />
+    <title>VERRE | Bayside Residence Concept</title>
+    <noscript><style>#experience .loading { display: none; } #experience .wordmark { visibility: visible; } #experience .hero-discover { color: #f4f1e8; } #navigation { visibility: visible; opacity: 1; transform: none; pointer-events: auto; }</style></noscript>
   </head>
   <body>
     <a class="skip-link" href="#overview">Skip to the residences</a>
@@ -35,7 +39,7 @@
     <main>
       <section id="experience" aria-labelledby="title" data-scene="loading">
         <div class="viewport" role="group" aria-label="Loft view" aria-describedby="loft-instructions" tabindex="-1">
-          <img class="poster" src="https://media.sketchfab.com/models/f3e6f16527af4465858a34cc1e9e7a2b/thumbnails/b454b37cd70349f28b94254a4abebf4b/95da14e8fc4f4a83a46de2f81441d064.jpeg" alt="" fetchpriority="high" />
+          <img class="poster" src="./assets/residences/loft.webp" width="768" height="512" alt="" fetchpriority="high" />
           <iframe id="window" class="window" title="VR loft | Living room | Baked"
             data-src="https://sketchfab.com/models/f3e6f16527af4465858a34cc1e9e7a2b/embed"
             allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen tabindex="-1"></iframe>
@@ -66,13 +70,14 @@
 
         <div class="loading" role="region" aria-label="Loading VERRE">
           <div class="loading-content">
-            <p class="loading-wordmark" aria-hidden="true">VERRE</p>
+            <p class="loading-wordmark" aria-hidden="true"><span>V</span><span>E</span><span>R</span><span>R</span><span>E</span></p>
             <div class="loading-progress">
-              <progress id="scene-progress" aria-label="Loading the scene" max="100"></progress>
+              <progress id="scene-progress" class="visually-hidden" aria-label="Loading the scene" max="100"></progress>
+              <span class="loading-track" aria-hidden="true"><span class="loading-fill"></span></span>
               <span id="progress" aria-hidden="true"></span>
             </div>
             <div class="permission-slot">
-              <p id="loading-camera">Allow camera access for an immersive view that follows your head.</p>
+              <p id="loading-camera">Allow camera access to look around the loft.<br />Camera video stays on your device.</p>
             </div>
           </div>
         </div>
@@ -118,7 +123,7 @@
                 <div class="cine-text">
                   <h3 id="garden-title">Garden</h3>
                   <p>The living room and courtyard share one level. Open the doors for a long lunch in the garden.</p>
-                  <a class="text-link" href="#enquire" data-residence="Garden">Enquire about Garden <span aria-hidden="true">↗</span></a>
+                  <a class="text-link" href="#enquire">Enquire about Garden <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
               <p class="cine-caption">Concept interior</p>
@@ -144,7 +149,7 @@
                 <div class="cine-text">
                   <h3 id="terrace-title">Terrace</h3>
                   <p>Dining and living open onto a planted balcony. A single-level plan keeps the everyday rooms close together.</p>
-                  <a class="text-link" href="#enquire" data-residence="Terrace">Enquire about Terrace <span aria-hidden="true">↗</span></a>
+                  <a class="text-link" href="#enquire">Enquire about Terrace <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
               <p class="cine-caption">Concept interior</p>
@@ -157,7 +162,7 @@
                 <div class="cine-text">
                   <h3 id="penthouse-title">Penthouse</h3>
                   <p>Room for a table full of friends, a quiet place to read, and a broad outlook where the water meets the sky.</p>
-                  <a class="text-link" href="#enquire" data-residence="Penthouse">Enquire about Penthouse <span aria-hidden="true">↗</span></a>
+                  <a class="text-link" href="#enquire">Enquire about Penthouse <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
               <p class="cine-caption">Concept interior</p>
@@ -261,61 +266,15 @@
           <div class="cine-media">
             <img src="/assets/residences/terrace.webp" alt="" width="768" height="512" loading="lazy" decoding="async" />
           </div>
-          <div class="page-width enquiry-layout">
-            <div class="enquiry-intro">
-              <h2 id="enquiry-title">Tell us what<br />you’re <em>looking for.</em></h2>
-              <p>Prepare a residence enquiry or viewing request. Download a copy when you’re finished.</p>
-              <a class="text-link" href="./assets/verre-brochure.pdf" data-brochure>View the brochure <span aria-hidden="true">↗</span></a>
-            </div>
-            <form id="enquiry-form" class="enquiry-form" hidden>
-              <ol class="enquiry-progress" aria-label="Enquiry steps">
-                <li aria-current="step">You</li>
-                <li>Contact</li>
-                <li>Enquiry</li>
-              </ol>
-              <fieldset data-enquiry-step>
-                <legend>Your details</legend>
-                <label>Full name <input name="name" type="text" autocomplete="name" required maxlength="100" /></label>
-                <label>Email <input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
-              </fieldset>
-              <fieldset data-enquiry-step disabled hidden>
-                <legend>Preferred contact</legend>
-                <label>Contact method
-                  <select name="channel">
-                    <option>Email</option>
-                    <option>Phone</option>
-                  </select>
-                </label>
-                <label><span>Phone number <span id="phone-optional">(optional)</span></span>
-                  <input name="phone" type="tel" autocomplete="tel" maxlength="40" />
-                </label>
-              </fieldset>
-              <fieldset data-enquiry-step disabled hidden>
-                <legend>About your enquiry</legend>
-                <label>Enquiry type
-                  <select name="purpose">
-                    <option>General enquiry</option>
-                    <option>Viewing request</option>
-                    <option>Residence details</option>
-                  </select>
-                </label>
-                <label>Residence
-                  <select name="residence">
-                    <option>I’m exploring my options</option>
-                    <option>Garden</option>
-                    <option>Loft</option>
-                    <option>Terrace</option>
-                    <option>Penthouse</option>
-                  </select>
-                </label>
-                <label>Message <textarea name="message" rows="3" maxlength="2000"></textarea></label>
-              </fieldset>
-              <div class="enquiry-actions">
-                <button id="enquiry-back" class="back-enquiry" type="button" hidden>Back</button>
-                <button id="enquiry-continue" class="save-enquiry" type="submit">Continue <span aria-hidden="true">→</span></button>
+          <div class="cine-copy page-width">
+            <div class="cine-text">
+              <h2 id="enquiry-title">Get in <em>touch.</em></h2>
+              <p>Ask about the residence concept or the interactive loft.</p>
+              <div class="cine-actions">
+                <a class="paper-button" href="https://virtiozs.com/contact">Contact the studio <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="./assets/verre-brochure.pdf" data-brochure>View the brochure <span aria-hidden="true">↗</span></a>
               </div>
-              <p id="enquiry-status" role="status"></p>
-            </form>
+            </div>
           </div>
         </section>
       </div>
@@ -335,7 +294,7 @@
         <h2 id="brochure-title">The VERRE brochure</h2>
         <p>Discover the four residence concepts, the material palette and the shared courtyard.</p>
         <a class="paper-button" href="./assets/verre-brochure.pdf" download>Download PDF <span class="down-arrow" aria-hidden="true"></span></a>
-        <a class="text-link" href="#enquire" data-viewing>Prepare a viewing request <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="#enquire">Project enquiries <span aria-hidden="true">↗</span></a>
       </div>
     </dialog>
 

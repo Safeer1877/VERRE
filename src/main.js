@@ -76,6 +76,12 @@ function stopTracking() {
   renderControls()
 }
 
+function releaseCamera() {
+  if (session?.kind !== 'camera') return
+  loadingCamera.hidden = true
+  stopTracking()
+}
+
 function trackingProblem(kind, error) {
   if (kind === 'tilt') return 'Tilt is unavailable. Drag to look around.'
   if (error.name === 'NotAllowedError' || error.name === 'SecurityError') {
@@ -227,12 +233,16 @@ function setEmbedInteraction(exploring) {
 }
 
 exploreEmbed.addEventListener('click', () => {
+  if (experience.dataset.scene === 'poster') openEmbed()
   const exploring = !experience.hasAttribute('data-embed-interaction')
   setEmbedInteraction(exploring)
   if (exploring) frame.focus({ preventScroll: true })
 })
 
 window.addEventListener('pagehide', () => stopTracking())
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) releaseCamera()
+})
 
 function animate(now) {
   animationFrame = 0
@@ -273,17 +283,21 @@ function resumeView() {
 
 const visibility = new IntersectionObserver(([entry]) => {
   viewIsVisible = entry.intersectionRatio >= 0.05
-  if (!viewIsVisible && experience.hasAttribute('data-embed-interaction')) setEmbedInteraction(false)
+  if (!viewIsVisible) {
+    releaseCamera()
+    if (experience.hasAttribute('data-embed-interaction')) setEmbedInteraction(false)
+  }
   resumeView()
 }, { threshold: 0.05 })
 visibility.observe(experience)
 
-function showScene(live) {
-  experience.dataset.scene = live ? 'live' : 'embed'
+function showScene(scene, status) {
+  const live = scene === 'live'
+  experience.dataset.scene = scene
   controls.hidden = !live
   viewport.tabIndex = live ? 0 : -1
   exploreEmbed.hidden = live
-  sceneStatus.textContent = live ? 'The loft is ready.' : 'You can explore the loft using the Sketchfab viewer.'
+  sceneStatus.textContent = status
   if (live) {
     renderControls()
     resumeView()
@@ -292,29 +306,36 @@ function showScene(live) {
   }
 }
 
-function showSketchfabViewer() {
+function openEmbed() {
   const url = new URL(frame.dataset.src)
   url.searchParams.set('autostart', '1')
   frame.src = url.href
-  showScene(false)
+  showScene('embed', 'You can explore the loft using the Sketchfab viewer.')
+}
+
+function showPoster() {
+  setEmbedInteraction(false)
+  frame.removeAttribute('src')
+  showScene('poster', 'A still view of the loft is available.')
 }
 
 function reportProgress(value) {
   if (value === 0) return
   sceneProgress.value = value
+  sceneProgress.parentElement.style.setProperty('--load-progress', value / 100)
   progress.textContent = value + '%'
 }
 
 // Paint the loading screen before asking the browser for camera permission.
 await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
-if (viewIsVisible) void startTracking('camera', true)
+if (viewIsVisible && !document.hidden) void startTracking('camera', true)
 else loadingCamera.hidden = true
 
 try {
   const { openWindow } = await import('./window-view.js')
   view = await openWindow(frame, {
     reportProgress,
-    reportFailure: showSketchfabViewer,
+    reportFailure: showPoster,
     onPose(pose) {
       const x = (-pose.x * 4.5).toFixed(2)
       const y = (pose.y * 10).toFixed(2)
@@ -323,8 +344,8 @@ try {
     },
   })
   reportProgress(100)
-  showScene(true)
+  showScene('live', 'The loft is ready.')
 } catch (error) {
   console.warn('Sketchfab camera controls unavailable', error)
-  showSketchfabViewer()
+  showPoster()
 }
