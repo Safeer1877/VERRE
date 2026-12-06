@@ -94,6 +94,11 @@ button { touch-action: manipulation; }
   line-height: .88;
   letter-spacing: .055em;
   text-shadow: 0 2px 22px rgb(0 0 0 / 24%);
+  transform-origin: left bottom;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-scene="live"] .wordmark { transform: var(--wordmark-transform, none); }
 }
 
 [data-scene="loading"] :is(.wordmark, .hero-discover) { visibility: hidden; }

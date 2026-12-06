@@ -67,9 +67,9 @@ export function headMotion() {
       }
 
       const next = {
-        x: clamp((position.x - neutral.x) * 1.28),
-        y: clamp((position.y - neutral.y) * 1.18),
-        z: clamp((neutral.z - position.z) * 2.6),
+        x: clamp((position.x - neutral.x) * 2.15),
+        y: clamp((position.y - neutral.y) * 1.85),
+        z: clamp((neutral.z - position.z) * 3.6),
       }
 
       if (gap > HOLD_MS) {

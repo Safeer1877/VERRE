@@ -11,6 +11,7 @@ import { CENTER, clamp, headMotion, tiltMotion } from './motion.js'
 const experience = document.querySelector('#experience')
 const viewport = experience.querySelector('.viewport')
 const frame = experience.querySelector('#window')
+const wordmark = experience.querySelector('#title')
 const controls = experience.querySelector('.controls')
 const exploreEmbed = experience.querySelector('#explore-embed')
 const tracking = document.querySelector('#tracking')
@@ -314,6 +315,12 @@ try {
   view = await openWindow(frame, {
     reportProgress,
     reportFailure: showSketchfabViewer,
+    onPose(pose) {
+      const x = (-pose.x * 4.5).toFixed(2)
+      const y = (pose.y * 10).toFixed(2)
+      const scale = (1 - pose.z * 0.045).toFixed(4)
+      wordmark.style.setProperty('--wordmark-transform', `translate3d(${x}%, ${y}%, 0) scale(${scale})`)
+    },
   })
   reportProgress(100)
   showScene(true)

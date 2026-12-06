@@ -4,7 +4,10 @@ const VERSION = '1.12.1'
 const SDK_URL = 'https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js'
 const FRAME_INTERVAL = 1000 / 32
 const LOOK_DISTANCE = 3.5
+const MAX_SETBACK = 0.24
 const CAMERA_TIMEOUT = 4500
+const ANNOTATION_TIMEOUT = 750
+const VIEWER_INTRO_MS = 4000
 const ROTATION_SETTLE_MS = 1300
 
 function loadSdk() {
@@ -60,6 +63,7 @@ function startViewer(Sketchfab, frame, reportProgress) {
       ui_hint: 0,
       ui_annotations: 0,
       annotations_visible: 0,
+      annotation_tooltip_visible: 0,
       dnt: 1,
       success(api) {
         if (settled) return
@@ -72,6 +76,7 @@ function startViewer(Sketchfab, frame, reportProgress) {
           updateProgress()
         })
         api.addEventListener('viewerready', () => {
+          const readyAt = performance.now()
           api.getCameraLookAt((error, camera) => {
             if (settled) return
             if (error || !camera?.position || !camera?.target) {
@@ -80,7 +85,7 @@ function startViewer(Sketchfab, frame, reportProgress) {
             }
             settled = true
             clearTimeout(timeout)
-            resolve({ api, camera })
+            resolve({ api, camera, readyAt })
           })
         })
         api.start()
@@ -105,8 +110,8 @@ function frameCamera(frame) {
   const wide = clamp((aspect - 1.65) / 0.6, 0, 1)
   return {
     portrait: aspect < 1,
-    fov: Math.round(60 + portrait * 18 - wide * 4),
-    setback: 0.62 + portrait * 0.3,
+    fov: Math.round(65 + portrait * 22 - wide * 4),
+    setback: 0.16 + portrait * 0.04,
     pitch: -0.1 * portrait,
     horizontalTravel: 0.86 - portrait * 0.12,
     verticalTravel: 0.46 - portrait * 0.06,
@@ -124,9 +129,32 @@ function cameraCommand(send) {
   })
 }
 
-export async function openWindow(frame, { reportProgress, reportFailure }) {
+function clearAnnotations(api) {
+  return new Promise((resolve) => {
+    const timeout = setTimeout(resolve, ANNOTATION_TIMEOUT)
+
+    function finish() {
+      clearTimeout(timeout)
+      resolve()
+    }
+
+    try {
+      api.removeAllAnnotations(finish)
+    } catch {
+      finish()
+    }
+  })
+}
+
+export async function openWindow(frame, { reportProgress, reportFailure, onPose }) {
   const Sketchfab = await loadSdk()
-  const { api, camera } = await startViewer(Sketchfab, frame, reportProgress)
+  const { api, camera, readyAt } = await startViewer(Sketchfab, frame, reportProgress)
+
+  await clearAnnotations(api)
+  // Keep the loader visible until Sketchfab's temporary startup controls fade.
+  const introRemaining = readyAt + VIEWER_INTRO_MS - performance.now()
+  if (introRemaining > 0) await new Promise((resolve) => setTimeout(resolve, introRemaining))
+
   const { position, target } = camera
   const forward = unit(target.map((value, axis) => value - position[axis]))
   const right = unit(cross(forward, [0, 0, 1]))
@@ -145,8 +173,8 @@ export async function openWindow(frame, { reportProgress, reportFailure }) {
     const side = pose.x * profile.horizontalTravel
     const height = pose.y * profile.verticalTravel
     const lateral = right.map((value, axis) => value * side + up[axis] * height)
-    // Limit rearward travel to keep the viewer inside the loft.
-    const depth = profile.setback + pose.z * (pose.z > 0 ? 1 - profile.setback : 0.64)
+    // Keep the camera on the room side of the curtain throughout head movement.
+    const depth = profile.setback + pose.z * (pose.z > 0 ? MAX_SETBACK - profile.setback : 0.64)
     const eye = position.map((value, axis) => value + lateral[axis] - forward[axis] * depth)
     const lookAt = aim.map((value, axis) => value + lateral[axis] * 0.14)
     lookAt[2] += profile.pitch
@@ -156,6 +184,7 @@ export async function openWindow(frame, { reportProgress, reportFailure }) {
     }
     await cameraCommand((done) => api.setCameraLookAt(eye, lookAt, 0, done))
     renderedFraming = profile
+    onPose(pose)
   }
 
   await applyCamera(CENTER, framing)
@@ -181,7 +210,7 @@ export async function openWindow(frame, { reportProgress, reportFailure }) {
       Object.assign(lastPose, pose)
       sentAt = now
       inFlight = true
-      applyCamera(pose, framing).catch(() => {
+      applyCamera(lastPose, framing).catch(() => {
         available = false
         resize.disconnect()
         clearTimeout(rotationTimer)
